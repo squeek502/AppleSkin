@@ -87,7 +87,7 @@ public class FoodHelper
 
 	public static float getEstimatedHealthIncrement(Player player, ConsumableFood consumableFood)
 	{
-		if (!player.isHurt())
+		if (player.getHealth() <= 0.0F || player.getHealth() >= player.getMaxHealth())
 			return 0;
 
 		FoodData stats = player.getFoodData();

@@ -2,6 +2,7 @@ package squeek.appleskin.client;
 
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.debug.DebugGroup;
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.resources.Identifier;
@@ -17,7 +18,7 @@ import java.text.DecimalFormat;
 public class DebugInfoHudEntry implements DebugScreenEntry
 {
 	public static final Identifier ENTRY_ID = Identifier.fromNamespaceAndPath("appleskin", "food_stats");
-	public static final Identifier SECTION_ID = Identifier.fromNamespaceAndPath("appleskin", "debug_info");
+	public static final DebugGroup DEBUG_GROUP = DebugGroup.Builder.titleless().build();
 
 	private static final DecimalFormat saturationDF = new DecimalFormat("#.##");
 	private static final DecimalFormat exhaustionValDF = new DecimalFormat("0.00");
@@ -45,7 +46,7 @@ public class DebugInfoHudEntry implements DebugScreenEntry
 
 			float curExhaustion = ExhaustionHelper.getExhaustion(mc.player);
 			float maxExhaustion = FoodHelper.MAX_EXHAUSTION;
-			lines.addToGroup(SECTION_ID, "hunger: " + stats.getFoodLevel() + ", sat: " + saturationDF.format(stats.getSaturationLevel()) + ", exh: " + exhaustionValDF.format(curExhaustion) + "/" + exhaustionMaxDF.format(maxExhaustion));
+			lines.addToGroup(DEBUG_GROUP, "hunger: " + stats.getFoodLevel() + ", sat: " + saturationDF.format(stats.getSaturationLevel()) + ", exh: " + exhaustionValDF.format(curExhaustion) + "/" + exhaustionMaxDF.format(maxExhaustion));
 		}
 	}
 }
