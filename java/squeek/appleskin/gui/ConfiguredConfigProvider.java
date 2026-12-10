@@ -1,6 +1,6 @@
 package squeek.appleskin.gui;
 
-import com.mrcrayfish.configured.api.*;
+//import com.mrcrayfish.configured.api.*;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -10,11 +10,11 @@ import squeek.appleskin.ModConfig;
 import java.util.List;
 import java.util.Set;
 
-public class ConfiguredConfigProvider implements IModConfigProvider
+public class ConfiguredConfigProvider /*implements IModConfigProvider*/
 {
 	private static final ModConfig DEFAULTS = new ModConfig();
 
-	@Override
+	/*@Override
 	public Set<IModConfig> getConfigurationsForMod(ModContext modContext)
 	{
 		// Prefer cloth-config over configured
@@ -412,5 +412,5 @@ public class ConfiguredConfigProvider implements IModConfigProvider
 		{
 			return val;
 		}
-	}
+	}*/
 }
