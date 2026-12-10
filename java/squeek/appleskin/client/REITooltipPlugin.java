@@ -1,15 +1,15 @@
 package squeek.appleskin.client;
 
-import me.shedaniel.rei.api.client.entry.renderer.EntryRendererRegistry;
-import me.shedaniel.rei.api.client.gui.widgets.Tooltip;
-import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
-import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
+//import me.shedaniel.rei.api.client.entry.renderer.EntryRendererRegistry;
+//import me.shedaniel.rei.api.client.gui.widgets.Tooltip;
+//import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
+//import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class REITooltipPlugin implements REIClientPlugin
-{
+public class REITooltipPlugin /*implements REIClientPlugin*/
+{/*
 	// Because AppleSkin adds its custom tooltip as an OrderedText, REI treats it
 	// as a string and it gets transformed into a plain StyledText before it gets
 	// converted into a TooltipComponent, meaning AppleSkin's custom TooltipComponent
@@ -45,5 +45,5 @@ public class REITooltipPlugin implements REIClientPlugin
 			}
 			return tooltip;
 		});
-	}
+	}*/
 }
