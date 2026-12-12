@@ -11,6 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import squeek.appleskin.api.food.FoodValues;
+import net.minecraft.item.HoneyBottleItem;
 
 public class FoodHelper
 {
@@ -31,6 +32,10 @@ public class FoodHelper
 		FoodComponent itemFood = itemStack.getItem().getFoodComponent();
 		if (itemFood == null)
 			return false;
+
+		// Vanilla honey bottles are drinkable when full but do not mark their food as always edible.
+		if (itemStack.getItem() instanceof HoneyBottleItem)
+			return true;
 
 		return player.canConsume(itemFood.isAlwaysEdible());
 	}
