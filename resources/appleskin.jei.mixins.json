@@ -1,8 +1,8 @@
 {
   "required": false,
   "package": "squeek.appleskin.mixin",
+  "plugin": "squeek.appleskin.mixin.OptionalJeiMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "JEIRenderHelperMixin"
   ]
 }
