@@ -11,8 +11,7 @@
     "HudMixin",
     "MinecraftMixin",
     "ItemStackMixin",
-    "ClientTooltipComponentMixin",
-    "DebugScreenEntriesMixin"
+    "ClientTooltipComponentMixin"
   ],
   "injectors": {
     "defaultRequire": 1,
