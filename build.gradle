@@ -21,6 +21,7 @@ repositories {
 	maven { url "https://maven.blamejared.com/" }
 	maven { url "https://modmaven.dev" }
 	maven { url "https://cursemaven.com" }
+	maven { url "https://api.modrinth.com/maven" }
 }
 
 dependencies {
@@ -29,7 +30,8 @@ dependencies {
 
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+	//implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+	implementation "maven.modrinth:mOgUt4GM:hlDwy5VJ"
     compileOnly("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
@@ -38,7 +40,7 @@ dependencies {
     implementation (shadow "blue.endless:jankson:1.2.3")
 
     compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
-	compileOnly "mezz.jei:jei-26.2-fabric:${project.jei_version}"
+	compileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}")
 }
 
 processResources {
