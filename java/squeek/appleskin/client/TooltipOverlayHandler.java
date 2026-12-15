@@ -1,11 +1,12 @@
 package squeek.appleskin.client;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.contents.objects.AtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -17,20 +18,19 @@ import squeek.appleskin.ModConfig;
 import squeek.appleskin.api.event.TooltipOverlayEvent;
 import squeek.appleskin.helpers.FoodHelper;
 import squeek.appleskin.helpers.KeyHelper;
+import squeek.appleskin.helpers.TextureHelper;
+import squeek.appleskin.helpers.TextureHelper.FoodType;
 
 import java.util.List;
+import java.util.function.IntFunction;
 
 public class TooltipOverlayHandler
 {
 	public static TooltipOverlayHandler INSTANCE;
 
-	private static final Style ICON = Style.EMPTY.withoutShadow().withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("appleskin", "tooltip")));
-	private static final String TRIM = "\ue020";
-	private static final String OVERLAP = "\ue021"; // Back up one 9px hunger cell.
-	private static final Component EMPTY_HUNGER = icon("\ue000" + TRIM);
-	private static final String OUTLINE = OVERLAP + "\ue001" + TRIM;
-	private static final Component[] SATURATION = saturationIcons('\ue010');
-	private static final Component[] NEGATIVE_SATURATION = saturationIcons('\ue015');
+	private static final Style ICON = Style.EMPTY.withoutShadow();
+	private static final Component[] SATURATION = saturationIcons(false);
+	private static final Component[] NEGATIVE_SATURATION = saturationIcons(true);
 
 	public static void init()
 	{
@@ -54,12 +54,14 @@ public class TooltipOverlayHandler
 		FoodProperties modified = food.modifiedFoodComponent;
 		var pre = new TooltipOverlayEvent.Pre(stack, base, modified);
 		TooltipOverlayEvent.Pre.EVENT.invoker().interact(pre);
-		if (pre.isCanceled || Math.max(base.nutrition(), modified.nutrition()) == 0)
+		int hunger = Math.max(base.nutrition(), modified.nutrition());
+		if (pre.isCanceled || hunger == 0)
 			return;
 
+		boolean rotten = FoodHelper.isRotten(food.consumableComponent);
 		var event = new TooltipOverlayEvent.Render(stack, base, modified,
-			hungerLine(base.nutrition(), modified.nutrition(), FoodHelper.isRotten(food.consumableComponent)),
-			saturationLine(base.saturation(), modified.saturation()));
+			iconLine(hunger, i -> hungerIcon(base.nutrition() - i, modified.nutrition() - i, rotten)),
+			iconLine(Math.max(base.saturation(), modified.saturation()), i -> saturationIcon(modified.saturation(), i)));
 		TooltipOverlayEvent.Render.EVENT.invoker().interact(event);
 		try
 		{
@@ -74,77 +76,45 @@ public class TooltipOverlayHandler
 		}
 	}
 
-	private static MutableComponent icon(String glyphs)
+	private static MutableComponent icon(Identifier sprite)
 	{
-		return Component.literal(glyphs).setStyle(ICON);
+		return Component.object(new AtlasSprite(AtlasIds.GUI, sprite), CommonComponents.EMPTY).setStyle(ICON);
 	}
 
-	private static Component hungerLine(int base, int modified, boolean rotten)
-	{
-		int points = Math.max(base, modified);
-		int bars = (int) Math.ceil(Math.abs(points) / 2f);
-		MutableComponent line = Component.empty();
-		for (int i = bars > 10 ? 0 : (bars - 1) * 2; i >= 0; i -= 2)
-		{
-			line.append(EMPTY_HUNGER);
-			int outline = outlineColor(base, modified, i);
-			if (outline != 0)
-				line.append(icon(OUTLINE).withColor(outline));
-			if (base > modified && base > i && modified <= i + 1)
-				line.append(hungerFill(rotten, base - i).withColor(0x555555));
-			if (modified > i)
-				line.append(hungerFill(rotten, modified - i));
-		}
-		return finishLine(line, bars, points);
-	}
-
-	private static MutableComponent hungerFill(boolean rotten, int remaining)
-	{
-		if (rotten)
-			return icon(remaining == 1 ? OVERLAP + "\ue005" : OVERLAP + "\ue004");
-		return icon(remaining == 1 ? OVERLAP + "\ue003" : OVERLAP + "\ue002");
-	}
-
-	private static int outlineColor(int base, int modified, int i)
-	{
-		if (modified < 0)
-			return 0xFFFFFF;
-		if (modified > base && base <= i)
-			return 0x0F5205;
-		if (modified == base || modified > i + 1)
-			return 0;
-		return modified == i + 1 ? 0x873614 : 0x500000;
-	}
-
-	private static Component[] saturationIcons(char empty)
+	private static Component[] saturationIcons(boolean negative)
 	{
 		Component[] icons = new Component[5];
 		for (int i = 0; i < icons.length; i++)
-		{
-			MutableComponent glyph = icon((char) (empty + i) + TRIM);
-			icons[i] = i == 0 ? glyph.withColor(0x808080) : glyph;
-		}
+			icons[i] = icon(TextureHelper.getSaturationTexture(negative, i));
 		return icons;
 	}
 
-	private static Component saturationLine(float base, float modified)
+	private static Component hungerIcon(int base, int modified, boolean rotten)
 	{
-		float points = Math.max(base, modified);
-		int bars = (int) Math.ceil(Math.abs(points) / 2f);
-		Component[] icons = modified < 0 ? NEGATIVE_SATURATION : SATURATION;
-		MutableComponent line = Component.empty();
-		for (int i = bars > 10 || bars == 0 ? 0 : (bars - 1) * 2; i >= 0; i -= 2)
-		{
-			float remaining = Math.abs(modified) - i;
-			int fill = remaining >= 2 ? 4 : remaining > 1 ? 3 : remaining > 0.5f ? 2 : remaining > 0 ? 1 : 0;
-			line.append(icons[fill]);
-		}
-		return finishLine(line, bars, points);
+		FoodType type = modified <= 0 ? FoodType.EMPTY : modified == 1 ? FoodType.HALF : FoodType.FULL;
+		MutableComponent cell = icon(TextureHelper.getTooltipFoodTexture(rotten, type));
+		if (type == FoodType.EMPTY)
+			return cell.withColor(0x9E3030);
+		if (base != modified && Math.min(base, modified) < 2)
+			cell.withColor(modified > base ? 0x80FF80 : 0xFF8080);
+		return cell;
 	}
 
-	private static Component finishLine(MutableComponent line, int bars, float points)
+	private static Component saturationIcon(float saturation, int offset)
 	{
-		if (bars > 10 || bars == 0)
+		float remaining = Math.abs(saturation) - offset;
+		int fill = remaining >= 2 ? 4 : remaining > 1 ? 3 : remaining > 0.5f ? 2 : remaining > 0 ? 1 : 0;
+		return saturation < 0 ? NEGATIVE_SATURATION[fill] : SATURATION[fill];
+	}
+
+	private static Component iconLine(float points, IntFunction<Component> iconAt)
+	{
+		int bars = (int) Math.ceil(Math.abs(points) / 2f);
+		int count = bars > 10 || bars == 0 ? 1 : bars;
+		MutableComponent line = Component.empty();
+		for (int i = count - 1; i >= 0; i--)
+			line.append(iconAt.apply(i * 2));
+		if (count != bars)
 			line.append(Component.literal(" x" + (points < 0 ? -bars : bars)).withColor(0xAAAAAA));
 		return line;
 	}

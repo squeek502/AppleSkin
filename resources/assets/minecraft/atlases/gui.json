@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/food_full",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        { "sprite": "appleskin:tooltip_food_full", "x": 0, "y": 0, "width": 8, "height": 8 }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/food_half",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        { "sprite": "appleskin:tooltip_food_half", "x": 0, "y": 0, "width": 8, "height": 8 }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/food_full_hunger",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        { "sprite": "appleskin:tooltip_food_full_hunger", "x": 0, "y": 0, "width": 8, "height": 8 }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/food_half_hunger",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        { "sprite": "appleskin:tooltip_food_half_hunger", "x": 0, "y": 0, "width": 8, "height": 8 }
+      ]
+    }
+  ]
+}
