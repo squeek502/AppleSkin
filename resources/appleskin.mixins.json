@@ -11,7 +11,6 @@
     "HudMixin",
     "MinecraftMixin",
     "ItemStackMixin",
-    "TooltipMixin",
     "ClientTooltipComponentMixin"
   ],
   "injectors": {

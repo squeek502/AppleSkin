@@ -33,7 +33,7 @@ public class REITooltipPlugin /*implements REIClientPlugin*/
 			List<Tooltip.Entry> foodComponents = new ArrayList<Tooltip.Entry>();
 			for (final Tooltip.Entry entry : tooltip.entries())
 			{
-				if (entry.isText() && entry.getAsText() instanceof TooltipOverlayHandler.FoodOverlayTextComponent)
+				if (entry.isText() && entry.getAsText().getContents() instanceof TooltipOverlayHandler.FoodOverlayTextComponent)
 					foodComponents.add(entry);
 			}
 			for (Tooltip.Entry entry : foodComponents)
@@ -41,7 +41,7 @@ public class REITooltipPlugin /*implements REIClientPlugin*/
 				// remove the text version
 				tooltip.entries().remove(entry);
 				// add the TooltipComponent version
-				tooltip.add(((TooltipOverlayHandler.FoodOverlayTextComponent) entry.getAsText()).foodOverlay);
+				tooltip.add(((TooltipOverlayHandler.FoodOverlayTextComponent) entry.getAsText().getContents()).foodOverlay());
 			}
 			return tooltip;
 		});
