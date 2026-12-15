@@ -10,8 +10,7 @@
   "client": [
     "HudMixin",
     "MinecraftMixin",
-    "ItemStackMixin",
-    "ClientTooltipComponentMixin"
+    "ItemStackMixin"
   ],
   "injectors": {
     "defaultRequire": 1,

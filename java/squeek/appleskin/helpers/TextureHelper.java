@@ -32,6 +32,39 @@ public class TextureHelper
 		};
 	}
 
+	// Tooltip glyphs use 8x8 sprites instead of the 9x9 HUD sprites.
+	private static final Identifier TOOLTIP_FOOD_FULL = Identifier.fromNamespaceAndPath("appleskin", "tooltip_food_full");
+	private static final Identifier TOOLTIP_FOOD_HALF = Identifier.fromNamespaceAndPath("appleskin", "tooltip_food_half");
+	private static final Identifier TOOLTIP_FOOD_FULL_HUNGER = Identifier.fromNamespaceAndPath("appleskin", "tooltip_food_full_hunger");
+	private static final Identifier TOOLTIP_FOOD_HALF_HUNGER = Identifier.fromNamespaceAndPath("appleskin", "tooltip_food_half_hunger");
+
+	public static Identifier getTooltipFoodTexture(boolean isRotten, FoodType type)
+	{
+		return switch (type)
+		{
+			case EMPTY -> HUNGER_OUTLINE_SPRITE;
+			case HALF -> isRotten ? TOOLTIP_FOOD_HALF_HUNGER : TOOLTIP_FOOD_HALF;
+			case FULL -> isRotten ? TOOLTIP_FOOD_FULL_HUNGER : TOOLTIP_FOOD_FULL;
+		};
+	}
+
+	// Saturation
+	private static final Identifier[] SATURATION = saturationSprites("saturation");
+	private static final Identifier[] NEGATIVE_SATURATION = saturationSprites("negative_saturation");
+
+	private static Identifier[] saturationSprites(String prefix)
+	{
+		Identifier[] sprites = new Identifier[5];
+		for (int i = 0; i < sprites.length; i++)
+			sprites[i] = Identifier.fromNamespaceAndPath("appleskin", prefix + "_" + i);
+		return sprites;
+	}
+
+	public static Identifier getSaturationTexture(boolean negative, int fill)
+	{
+		return negative ? NEGATIVE_SATURATION[fill] : SATURATION[fill];
+	}
+
 	// Hearts
 	public static final Identifier HEART_CONTAINER = Identifier.withDefaultNamespace("hud/heart/container");
 	public static final Identifier HEART_HARDCORE_CONTAINER = Identifier.withDefaultNamespace("hud/heart/container_hardcore");
