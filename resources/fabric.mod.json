@@ -27,9 +27,6 @@
     ],
     "modmenu": [
       "squeek.appleskin.gui.ModMenuIntegration"
-    ],
-    "rei_client": [
-      "squeek.appleskin.client.REITooltipPlugin"
     ]
   },
   "mixins": [
