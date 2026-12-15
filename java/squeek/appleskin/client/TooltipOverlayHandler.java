@@ -2,17 +2,18 @@ package squeek.appleskin.client;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentContents;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.contents.PlainTextContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.FormattedCharSink;
-import net.minecraft.util.StringDecomposer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.TooltipDisplay;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
 import squeek.appleskin.ModConfig;
 import squeek.appleskin.api.event.TooltipOverlayEvent;
@@ -30,56 +32,49 @@ import squeek.appleskin.helpers.KeyHelper;
 import squeek.appleskin.helpers.TextureHelper;
 import squeek.appleskin.helpers.TextureHelper.FoodType;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class TooltipOverlayHandler
 {
 	public static TooltipOverlayHandler INSTANCE;
 
-	static abstract class EmptyText implements Component
+	public record FoodOverlayTextComponent(FoodOverlay foodOverlay) implements PlainTextContents, FontDescription
 	{
+		private static final String MARKER = "\uFFFC";
+
 		@Override
-		public Style getStyle()
+		public String text()
 		{
-			return Style.EMPTY;
+			return "";
 		}
 
 		@Override
-		public ComponentContents getContents()
+		public <T> Optional<T> visitUnbounded(FormattedText.StyledContentConsumer<T> visitor, Style style)
 		{
-			return PlainTextContents.EMPTY;
+			return visitor.accept(style.withFont(this), MARKER);
 		}
 
-		static List<Component> emptySiblings = new ArrayList<Component>();
-
-		@Override
-		public List<Component> getSiblings()
+		@Nullable
+		public static FoodOverlay fromLine(FormattedCharSequence line)
 		{
-			return emptySiblings;
-		}
-	}
+			class MarkerSink implements FormattedCharSink
+			{
+				FoodOverlay overlay;
 
-	// Bind to text line, because food overlay must apply line offset of all case.
-	public static class FoodOverlayTextComponent extends EmptyText implements FormattedCharSequence
-	{
-		public FoodOverlay foodOverlay;
+				@Override
+				public boolean accept(int index, Style style, int codePoint)
+				{
+					if (overlay != null || codePoint != MARKER.charAt(0) || !(style.getFont() instanceof FoodOverlayTextComponent marker))
+						return false;
 
-		FoodOverlayTextComponent(FoodOverlay foodOverlay)
-		{
-			this.foodOverlay = foodOverlay;
-		}
+					overlay = marker.foodOverlay();
+					return true;
+				}
+			}
 
-		@Override
-		public FormattedCharSequence getVisualOrderText()
-		{
-			return this;
-		}
-
-		@Override
-		public boolean accept(FormattedCharSink visitor)
-		{
-			return StringDecomposer.iterateFormatted(this, getStyle(), visitor);
+			MarkerSink sink = new MarkerSink();
+			return line.accept(sink) ? sink.overlay : null;
 		}
 	}
 
@@ -167,7 +162,7 @@ public class TooltipOverlayHandler
 		INSTANCE = new TooltipOverlayHandler();
 	}
 
-	public void onItemTooltip(ItemStack hoveredStack, Player player, Item.TooltipContext context, TooltipFlag type, List tooltip)
+	public void onItemTooltip(ItemStack hoveredStack, Player player, Item.TooltipContext context, TooltipFlag type, List<Component> tooltip)
 	{
 		// When hoveredStack or tooltip is null an unknown exception occurs.
 		// If ModConfig.INSTANCE is null then we're probably still in the init phase
@@ -195,7 +190,7 @@ public class TooltipOverlayHandler
 		{
 			try
 			{
-				tooltip.add(new FoodOverlayTextComponent(foodOverlay));
+				tooltip.add(MutableComponent.create(new FoodOverlayTextComponent(foodOverlay)));
 			}
 			catch (UnsupportedOperationException ignored)
 			{
@@ -284,23 +279,23 @@ public class TooltipOverlayHandler
 
 		for (int i = 0; i < foodOverlay.hungerBars * 2; i += 2)
 		{
-			context.blitSprite(RenderPipelines.GUI_TEXTURED, TextureHelper.FOOD_EMPTY_TEXTURE, x, y, 9, 9);
+			context.blitSprite(GuiPipeline.TEXTURED, TextureHelper.FOOD_EMPTY_TEXTURE, x, y, 9, 9);
 
 			FoodOutline outline = FoodOutline.get(modifiedFoodHunger, defaultFoodHunger, i);
 			if (outline != FoodOutline.NORMAL)
 			{
-				context.blitSprite(RenderPipelines.GUI_TEXTURED, TextureHelper.HUNGER_OUTLINE_SPRITE, x, y, 9, 9, outline.argb());
+				context.blitSprite(GuiPipeline.TEXTURED, TextureHelper.HUNGER_OUTLINE_SPRITE, x, y, 9, 9, outline.argb());
 			}
 
 			boolean isDefaultHalf = defaultFoodHunger - 1 == i;
 			Identifier defaultFoodIcon = TextureHelper.getFoodTexture(isRotten, isDefaultHalf ? FoodType.HALF : FoodType.FULL);
-			context.blitSprite(RenderPipelines.GUI_TEXTURED, defaultFoodIcon, x, y, 9, 9, ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 0.25F));
+			context.blitSprite(GuiPipeline.TEXTURED, defaultFoodIcon, x, y, 9, 9, ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 0.25F));
 
 			if (modifiedFoodHunger > i)
 			{
 				boolean isModifiedHalf = modifiedFoodHunger - 1 == i;
 				Identifier modifiedFoodIcon = TextureHelper.getFoodTexture(isRotten, isModifiedHalf ? FoodType.HALF : FoodType.FULL);
-				context.blitSprite(RenderPipelines.GUI_TEXTURED, modifiedFoodIcon, x, y, 9, 9);
+				context.blitSprite(GuiPipeline.TEXTURED, modifiedFoodIcon, x, y, 9, 9);
 			}
 
 			x -= 9;
@@ -330,7 +325,7 @@ public class TooltipOverlayHandler
 
 			boolean shouldBeFaded = absModifiedSaturationIncrement <= i;
 			int color = shouldBeFaded ? ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 0.5F) : ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 1.0F);
-			context.blit(RenderPipelines.GUI_TEXTURED, TextureHelper.MOD_ICONS, x, y, effectiveSaturationOfBar >= 1 ? 21 : effectiveSaturationOfBar > 0.5 ? 14 : effectiveSaturationOfBar > 0.25 ? 7 : effectiveSaturationOfBar > 0 ? 0 : 28, modifiedSaturationIncrement >= 0 ? 27 : 34, 7, 7, 256, 256, color);
+			context.blit(GuiPipeline.TEXTURED, TextureHelper.MOD_ICONS, x, y, effectiveSaturationOfBar >= 1 ? 21 : effectiveSaturationOfBar > 0.5 ? 14 : effectiveSaturationOfBar > 0.25 ? 7 : effectiveSaturationOfBar > 0 ? 0 : 28, modifiedSaturationIncrement >= 0 ? 27 : 34, 7, 7, 256, 256, color);
 
 			x -= 7;
 		}

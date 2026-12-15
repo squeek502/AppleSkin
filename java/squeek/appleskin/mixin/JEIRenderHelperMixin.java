@@ -3,6 +3,7 @@ package squeek.appleskin.mixin;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
@@ -33,11 +34,8 @@ public class JEIRenderHelperMixin
 			var maybeLeft = element.left();
 			if (maybeLeft.isEmpty()) continue;
 			var left = maybeLeft.get();
-			if (left instanceof TooltipOverlayHandler.FoodOverlayTextComponent)
-			{
-				var tooltipData = ((TooltipOverlayHandler.FoodOverlayTextComponent) left).foodOverlay;
-				elements.set(i, Either.right(tooltipData));
-			}
+			if (left instanceof Component component && component.getContents() instanceof TooltipOverlayHandler.FoodOverlayTextComponent marker)
+				elements.set(i, Either.right(marker.foodOverlay()));
 		}
 	}
 }

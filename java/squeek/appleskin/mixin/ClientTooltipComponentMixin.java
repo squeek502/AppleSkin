@@ -12,8 +12,6 @@ import squeek.appleskin.client.TooltipOverlayHandler;
 @Mixin(ClientTooltipComponent.class)
 public interface ClientTooltipComponentMixin extends ClientTooltipComponent
 {
-	// This allows AppleSkin to add its tooltip as an OrderedText, which gets converted
-	// into our custom TooltipComponent implementation during TooltipComponent::of
 	@Inject(
 		at = @At("HEAD"),
 		method = "create(Lnet/minecraft/util/FormattedCharSequence;)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipComponent;",
@@ -21,10 +19,9 @@ public interface ClientTooltipComponentMixin extends ClientTooltipComponent
 	)
 	private static void AppleSkin_of(FormattedCharSequence text, CallbackInfoReturnable<ClientTooltipComponent> info)
 	{
-		if (text instanceof TooltipOverlayHandler.FoodOverlayTextComponent)
-		{
-			info.setReturnValue(((TooltipOverlayHandler.FoodOverlayTextComponent) text).foodOverlay);
-		}
+		var overlay = TooltipOverlayHandler.FoodOverlayTextComponent.fromLine(text);
+		if (overlay != null)
+			info.setReturnValue(overlay);
 	}
 
 	// Also allow for TooltipData conversion, needed for REI compatibility since we do
