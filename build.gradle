@@ -36,9 +36,6 @@ dependencies {
 	//compileOnly "curse.maven:configured-457570:8403594"   // does not support 26.4 yet
 
     implementation (shadow "blue.endless:jankson:1.2.3")
-
-    // compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"   // does not support 26.4 yet
-	compileOnly "mezz.jei:jei-26.3-fabric:${project.jei_version}"
 }
 
 processResources {

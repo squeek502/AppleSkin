@@ -5,7 +5,6 @@ import net.minecraft.resources.Identifier;
 public class TextureHelper
 {
 	public static final Identifier MOD_ICONS = Identifier.fromNamespaceAndPath("appleskin", "textures/icons.png");
-	public static final Identifier HUNGER_OUTLINE_SPRITE = Identifier.fromNamespaceAndPath("appleskin", "tooltip_hunger_outline");
 
 	// Hunger
 	public static final Identifier FOOD_EMPTY_HUNGER_TEXTURE = Identifier.withDefaultNamespace("hud/food_empty_hunger");

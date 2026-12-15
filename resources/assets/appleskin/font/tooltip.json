@@ -1,0 +1,60 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/food_empty.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": ["\ue000"]
+    },
+    {
+      "type": "bitmap",
+      "file": "appleskin:gui/sprites/tooltip_hunger_outline.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": ["\ue001"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/food_full.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": ["\ue002"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/food_half.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": ["\ue003"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/food_full_hunger.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": ["\ue004"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/food_half_hunger.png",
+      "height": 9,
+      "ascent": 7,
+      "chars": ["\ue005"]
+    },
+    {
+      "type": "bitmap",
+      "file": "appleskin:font/saturation.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": ["\ue011\ue012\ue013\ue014\ue010", "\ue016\ue017\ue018\ue019\ue015"]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\ue020": -1,
+        "\ue021": -9
+      }
+    }
+  ]
+}

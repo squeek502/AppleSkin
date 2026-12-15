@@ -1,7 +1,7 @@
 package squeek.appleskin.api.event;
 
 import net.fabricmc.fabric.api.event.Event;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import squeek.appleskin.api.handler.EventHandler;
@@ -27,17 +27,15 @@ public class TooltipOverlayEvent
 	 */
 	public static class Render extends TooltipOverlayEvent
 	{
-		public Render(ItemStack itemStack, int x, int y, GuiGraphicsExtractor context, FoodProperties defaultFood, FoodProperties modifiedFood)
+		public Render(ItemStack itemStack, FoodProperties defaultFood, FoodProperties modifiedFood, Component hunger, Component saturation)
 		{
 			super(itemStack, defaultFood, modifiedFood);
-			this.context = context;
-			this.x = x;
-			this.y = y;
+			this.hunger = hunger;
+			this.saturation = saturation;
 		}
 
-		public int x;
-		public int y;
-		public GuiGraphicsExtractor context;
+		public Component hunger;
+		public Component saturation;
 
 		public static Event<EventHandler<Render>> EVENT = EventHandler.createArrayBacked();
 	}
