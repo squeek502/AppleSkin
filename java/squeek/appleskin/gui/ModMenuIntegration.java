@@ -17,6 +17,6 @@ public class ModMenuIntegration implements ModMenuApi
 		{
 			return parent -> AutoConfigClient.getConfigScreen(AutoConfigIntegration.class, parent).get();
 		}
-		throw new RuntimeException("cloth-config not loaded");
+		return ModMenuApi.super.getModConfigScreenFactory();
 	}
 }
