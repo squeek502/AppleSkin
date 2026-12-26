@@ -4,9 +4,9 @@ import com.mojang.datafixers.util.Either;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -143,23 +143,23 @@ public class TooltipOverlayHandler
 
 			for (int i = 0; i < foodTooltip.hungerBars * 2; i += 2)
 			{
-				guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, TextureHelper.FOOD_EMPTY_TEXTURE, offsetX, offsetY, 9, 9);
+				guiGraphics.blitSprite(GuiPipeline.TEXTURED, TextureHelper.FOOD_EMPTY_TEXTURE, offsetX, offsetY, 9, 9);
 
 				FoodOutline outline = FoodOutline.get(modifiedHunger, defaultHunger, i);
 				if (outline != FoodOutline.NORMAL)
 				{
-					guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, TextureHelper.HUNGER_OUTLINE_SPRITE, offsetX, offsetY, 9, 9, outline.argb());
+					guiGraphics.blitSprite(GuiPipeline.TEXTURED, TextureHelper.HUNGER_OUTLINE_SPRITE, offsetX, offsetY, 9, 9, outline.argb());
 				}
 
 				boolean isDefaultHalf = defaultHunger - 1 == i;
 				Identifier defaultFoodIcon = TextureHelper.getFoodTexture(isRotten, isDefaultHalf ? TextureHelper.FoodType.HALF : TextureHelper.FoodType.FULL);
-				guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, defaultFoodIcon, offsetX, offsetY, 9, 9, ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 0.25F));
+				guiGraphics.blitSprite(GuiPipeline.TEXTURED, defaultFoodIcon, offsetX, offsetY, 9, 9, ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 0.25F));
 
 				if (modifiedHunger > i)
 				{
 					boolean isModifiedHalf = modifiedHunger - 1 == i;
 					Identifier modifiedFoodIcon = TextureHelper.getFoodTexture(isRotten, isModifiedHalf ? TextureHelper.FoodType.HALF : TextureHelper.FoodType.FULL);
-					guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, modifiedFoodIcon, offsetX, offsetY, 9, 9);
+					guiGraphics.blitSprite(GuiPipeline.TEXTURED, modifiedFoodIcon, offsetX, offsetY, 9, 9);
 				}
 
 				offsetX -= 9;
@@ -191,7 +191,7 @@ public class TooltipOverlayHandler
 
 				boolean shouldBeFaded = absModifiedSaturationIncrement <= i;
 				int color = shouldBeFaded ? ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 0.5F) : ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 1.0F);
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TextureHelper.MOD_ICONS, offsetX, offsetY, effectiveSaturationOfBar >= 1 ? 21 : effectiveSaturationOfBar > 0.5 ? 14 : effectiveSaturationOfBar > 0.25 ? 7 : effectiveSaturationOfBar > 0 ? 0 : 28, modifiedSaturationIncrement >= 0 ? 27 : 34, 7, 7, 256, 256, color);
+				guiGraphics.blit(GuiPipeline.TEXTURED, TextureHelper.MOD_ICONS, offsetX, offsetY, effectiveSaturationOfBar >= 1 ? 21 : effectiveSaturationOfBar > 0.5 ? 14 : effectiveSaturationOfBar > 0.25 ? 7 : effectiveSaturationOfBar > 0 ? 0 : 28, modifiedSaturationIncrement >= 0 ? 27 : 34, 7, 7, 256, 256, color);
 
 				offsetX -= 7;
 			}
