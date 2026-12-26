@@ -7,10 +7,11 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import squeek.appleskin.client.DebugInfoHandler;
@@ -28,6 +29,7 @@ public class AppleSkin
 		modEventBus.addListener(this::onRegisterPayloadHandler);
 		if (FMLEnvironment.getDist().isClient())
 		{
+      modEventBus.addListener(this::register);
 			modEventBus.addListener(this::preInitClient);
 			modEventBus.addListener(this::onRegisterHudHandler);
 			modEventBus.addListener(this::onRegisterClientTooltipComponentFactories);
@@ -44,7 +46,6 @@ public class AppleSkin
 
 	private void preInitClient(final FMLClientSetupEvent event)
 	{
-		DebugInfoHandler.init();
 		TooltipOverlayHandler.init();
 	}
 
@@ -53,6 +54,12 @@ public class AppleSkin
 		TooltipOverlayHandler.register(event);
 	}
 
+  @SubscribeEvent
+  private void register(final RegisterEvent event)
+  {
+    DebugInfoHandler.register(event);
+  }
+
 	@SubscribeEvent
 	private void onRegisterPayloadHandler(final RegisterPayloadHandlersEvent event)
 	{
@@ -60,7 +67,7 @@ public class AppleSkin
 	}
 
 	@SubscribeEvent
-	private void onRegisterHudHandler(final RegisterGuiLayersEvent event)
+	private void onRegisterHudHandler(final RegisterHudLayersEvent event)
 	{
 		HUDOverlayHandler.register(event);
 	}
