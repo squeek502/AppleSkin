@@ -1,16 +1,26 @@
 {
   "text.autoconfig.appleskin.title": "AppleSkin",
-  "text.autoconfig.appleskin.option.showFoodValuesInTooltip": "Показувати значення їжі у підказці",
-  "text.autoconfig.appleskin.option.showFoodValuesInTooltipAlways": "Завжди показувати значення їжі у підказці",
-  "text.autoconfig.appleskin.option.showFoodValuesHudOverlay": "Показувати відновлену ситність при утримуванні їжі",
-  "text.autoconfig.appleskin.option.showFoodValuesHudOverlayWhenOffhand": "Показувати при утримуванні їжі у іншій руці",
+  "text.autoconfig.appleskin.option.showFoodValuesInTooltip": "Показувати значення їжі в підказці",
+  "text.autoconfig.appleskin.option.showFoodValuesInTooltip.@Tooltip": "Якщо ввімкнено, показує значення голоду та насичення їжею в її підказці під час утримування SHIFT",
+  "text.autoconfig.appleskin.option.showFoodValuesInTooltipAlways": "Завжди показувати значення їжі в підказці",
+  "text.autoconfig.appleskin.option.showFoodValuesInTooltipAlways.@Tooltip": "Якщо ввімкнено, автоматично показує значення голоду та насичення їжею в її підказці (без потреби утримувати SHIFT)",
+  "text.autoconfig.appleskin.option.showFoodValuesHudOverlay": "Показувати відновлений голод при утримуванні їжі",
+  "text.autoconfig.appleskin.option.showFoodValuesHudOverlay.@Tooltip": "Якщо ввімкнено, показує голод (і насичення, якщо ввімкнено showSaturationHudOverlay), яку відновить їжа у вашій руці",
+  "text.autoconfig.appleskin.option.showFoodValuesHudOverlayWhenOffhand": "Показувати при утримуванні їжі в іншій руці",
+  "text.autoconfig.appleskin.option.showFoodValuesHudOverlayWhenOffhand.@Tooltip": "Якщо ввімкнено, показує голод / насичення / здоров'я для їжі у другій руці",
   "text.autoconfig.appleskin.option.showFoodHealthHudOverlay": "Показувати приблизне відновлення здоров'я",
+  "text.autoconfig.appleskin.option.showFoodHealthHudOverlay.@Tooltip": "Якщо ввімкнено, показує приблизне відновлення здоров'я від їжі на шкалі здоров'я",
   "text.autoconfig.appleskin.option.showFoodExhaustionHudUnderlay": "Показувати виснаження",
+  "text.autoconfig.appleskin.option.showFoodExhaustionHudUnderlay.@Tooltip": "Якщо ввімкнено, показує рівень виснаження у вигляді шкали прогресу позаду шкали голоду",
   "text.autoconfig.appleskin.option.showSaturationHudOverlay": "Показувати насичення",
+  "text.autoconfig.appleskin.option.showSaturationHudOverlay.@Tooltip": "Якщо ввімкнено, показує поточний рівень насичення поверх шкали голоду",
   "text.autoconfig.appleskin.option.showFoodDebugInfo": "Показувати значення їжі на екрані налагодження",
+  "text.autoconfig.appleskin.option.showFoodDebugInfo.@Tooltip": "Якщо ввімкнено, показує рівні голоду, насичення та виснаження на екрані налагодження",
   "text.autoconfig.appleskin.option.showVanillaAnimationsOverlay": "Анімувати іконки згідно зі стандартними іконками Minecraft",
+  "text.autoconfig.appleskin.option.showVanillaAnimationsOverlay.@Tooltip": "Якщо ввімкнено, індикатори здоров'я / голоду тремтітимуть відповідно до стандартних анімацій іконок Minecraft",
   "text.autoconfig.appleskin.option.maxHudOverlayFlashAlpha": "Максимальна непрозорість миготіння іконок",
+  "text.autoconfig.appleskin.option.maxHudOverlayFlashAlpha.@Tooltip": "Значення непрозорости іконок, що миготять, у момент їхньої найбільшої видимости (1.0 = повністю непрозорі, 0.0 = повністю прозорі)",
 
   "modmenu.summaryTranslation.appleskin": "Додає різноманітні покращення інтерфейсу, пов'язані з їжею",
-  "modmenu.descriptionTranslation.appleskin": "AppleSkin додає такі різноманітні покращення інтерфейсу, пов'язані з їжею, як:\n* Підказки про відновлення значень ситности та насичення від їжі\n* Візуалізація показників насичення та виснаження\n* Відображення відновлення здоров'я та ситності гравця\nтощо."
+  "modmenu.descriptionTranslation.appleskin": "AppleSkin додає такі різноманітні покращення інтерфейсу, пов'язані з їжею, як:\n* Підказки про відновлення значень голоду та насичення від їжі\n* Візуалізація показників насичення та виснаження\n* Відображення відновлення здоров'я та ситности гравця\nтощо."
 }
