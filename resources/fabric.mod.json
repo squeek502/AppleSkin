@@ -30,11 +30,7 @@
     ]
   },
   "mixins": [
-    "appleskin.mixins.json",
-    {
-      "config": "appleskin.jei.mixins.json",
-      "environment": "client"
-    }
+    "appleskin.mixins.json"
   ],
 
   "depends": {
