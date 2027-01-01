@@ -10,7 +10,16 @@
   "text.autoconfig.appleskin.option.showFoodDebugInfo": "Показатели еды на экране отладки",
   "text.autoconfig.appleskin.option.showVanillaAnimationsOverlay": "Анимация показателей подобно Minecraft",
   "text.autoconfig.appleskin.option.maxHudOverlayFlashAlpha": "Максимальная видимость показателей",
-
   "modmenu.summaryTranslation.appleskin": "Различные улучшения в интерфейсе еды.",
-  "modmenu.descriptionTranslation.appleskin": "AppleSkin улучшает элементы интерфейса, связанные с едой. Например:\n • Информация о характеристиках еды в подсказке к ней\n • Визуализация показателей насыщения и истощения\n • Оценка восстановления едой характеристик игрока\n • И другие особенности!"
+  "modmenu.descriptionTranslation.appleskin": "AppleSkin улучшает элементы интерфейса, связанные с едой. Например:\n • Информация о характеристиках еды в подсказке к ней\n • Визуализация показателей насыщения и истощения\n • Оценка восстановления едой характеристик игрока\n • И другие особенности!",
+  "appleskin.configuration.maxHudOverlayFlashAlpha.tooltip": "Альфа-значение мигающих значков в их наиболее видимой точке (1.0 = полностью непрозрачный, 0,0 = полностью прозрачный)",
+  "appleskin.configuration.showFoodStatsInDebugOverlay.tooltip": "Если это правда, покажите свой уровень голода, насыщения и истощения на экране отладки",
+  "appleskin.configuration.showFoodValuesInTooltip.tooltip": "Если это правда, показывает значение голода и насыщения пищи в своем наборе инструментов при проведении SHIFT.",
+  "appleskin.configuration.showFoodValuesHudOverlay.tooltip": "Если это правда, показывает голод (и насыщение, если это правда), который будет восстановлен пищей, которую вы в настоящее время держите.",
+  "appleskin.configuration.showFoodExhaustionHudUnderlay.tooltip": "Если это правда, показывает, что ваше истощение пищи является прогрессивным барьером за баром голода.",
+  "appleskin.configuration.showSaturationHudOverlay.tooltip": "Если это правда, показывает текущий уровень насыщения, наложенный на планку голода.",
+  "appleskin.configuration.showFoodValuesInTooltipAlways.tooltip": "Если это действительно так, то значения голода и насыщения пищи автоматически отображаются в подсказке (без необходимости держать SHIFT).",
+  "appleskin.configuration.showFoodValuesHudOverlayWhenOffhand.tooltip": "Если это правда, это позволяет наложить голод / насыщение / здоровье на еду в вашей руке.",
+  "appleskin.configuration.showVanillaAnimationsOverlay.tooltip": "Если это правда, наложение здоровья / голода будет трястись, чтобы соответствовать анимации значков Minecraft.",
+  "appleskin.configuration.showFoodHealthHudOverlay.tooltip": "Если это правда, показывает предполагаемое здоровье, восстановленное едой на баре здоровья."
 }
