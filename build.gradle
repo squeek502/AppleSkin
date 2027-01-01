@@ -18,8 +18,6 @@ sourceSets.main.resources.srcDirs += 'resources'
 repositories {
 	maven { url "https://maven.shedaniel.me/" }
 	maven { url "https://maven.terraformersmc.com/" }
-	maven { url "https://maven.blamejared.com/" }
-	maven { url "https://modmaven.dev" }
 	maven { url "https://cursemaven.com" }
 }
 
@@ -38,7 +36,6 @@ dependencies {
     implementation (shadow "blue.endless:jankson:1.2.3")
 
     //compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
-	compileOnly "mezz.jei:jei-26.4-fabric:${project.jei_version}"
 }
 
 processResources {
